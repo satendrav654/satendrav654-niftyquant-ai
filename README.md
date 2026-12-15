@@ -1,0 +1,1 @@
+# satendrav654-niftyquant-ai
