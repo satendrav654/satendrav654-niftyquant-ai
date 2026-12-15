@@ -212,6 +212,17 @@ function choose(mode){
   clearTimeout(timer);
   request?.abort();
   view=mode;
+  const url=new URL(location.href);
+  const chart=$('public-index-chart');
+  $('public-market').hidden=mode!=='live';
+  if(mode==='live'){
+    url.searchParams.set('mode','live');
+    chart.src=chart.dataset.src;
+  }else{
+    url.searchParams.delete('mode');
+    chart.removeAttribute('src');
+  }
+  history.replaceState(history.state,'',url);
   showIndex=false;
   page=0;
   allSectors=false;
@@ -281,4 +292,5 @@ function markSection(){
 }
 addEventListener('hashchange',markSection);
 markSection();
-render();
+if(new URLSearchParams(location.search).get('mode')==='live')choose('live');
+else render();

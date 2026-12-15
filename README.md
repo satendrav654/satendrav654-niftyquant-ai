@@ -2,6 +2,8 @@
 
 NSE market breadth, sector strength, ranked equities, estimated NIFTY contributions, the NIFTY futures setup monitor and a browser-local paper journal. The replay uses an explicitly simulated 212-stock session. The live view uses private Angel One SmartAPI market data.
 
+Open `/?mode=live` for the live view and the public NIFTY 50 spot chart from Investing.com. The chart can show delayed quotes and the last session's data when the exchange is closed. The stock scanner and setup monitor use verified SmartAPI inputs.
+
 ## Run locally
 
 Use Node.js 24. Start with `npm start` and open `http://127.0.0.1:3000/`. The local server binds to loopback and can run one broker worker with its built-in memory cache. For remote access, serve it through a private HTTPS deployment. No package installation is required.

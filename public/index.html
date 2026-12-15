@@ -31,6 +31,14 @@
         <input id="viewer-key" type="password" autocomplete="off" maxlength="256" placeholder="Viewer key" required>
         <button class="primary" type="submit">Connect</button>
       </form>
+      <article class="panel public-market" id="public-market" aria-labelledby="public-market-title" hidden>
+        <div class="panel-head">
+          <div><h2 id="public-market-title">NIFTY 50 spot chart</h2><p>Investing.com · Five-minute chart · Prices may be delayed</p></div>
+          <a class="link-button" href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noreferrer">NSE live indices</a>
+        </div>
+        <iframe id="public-index-chart" title="NIFTY 50 spot chart by Investing.com" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" data-src="https://ssltvc.investing.com/?pair_ID=17940&amp;height=440&amp;width=100%25&amp;interval=300&amp;plotStyle=candles&amp;domain_ID=1&amp;lang_ID=1"></iframe>
+        <div class="panel-foot"><span>India NSE spot index</span><a href="https://www.investing.com/indices/s-p-cnx-nifty" target="_blank" rel="noreferrer">View on Investing.com</a></div>
+      </article>
       <div id="stats" class="stats"></div>
       <div class="market-grid">
         <article class="panel breadth-panel" aria-labelledby="breadth-title">

@@ -10,7 +10,7 @@ const files=new Map([
   ['/mark.svg',['mark.svg','image/svg+xml']],
   ...['app','details','market','replay'].map(name=>['/'+name+'.js',[name+'.js','text/javascript; charset=utf-8']])
 ]);
-const policy="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+const policy="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; frame-src https://ssltvc.investing.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 const server=http.createServer(async(req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
   res.setHeader('X-Content-Type-Options','nosniff');
