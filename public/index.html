@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101418">
+  <meta name="description" content="NiftyQuant NSE market breadth, sector strength and paper replay terminal.">
+  <title>NiftyQuant | NSE Market Terminal</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topinner">
+      <a class="brand" href="#overview" aria-label="NiftyQuant home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Nifty<span>Quant</span></a>
+      <nav aria-label="Terminal sections"><a class="active" href="#overview">Overview</a><a href="#scanner">Stock scanner</a><a href="#journal">Paper journal</a></nav>
+      <div id="status" class="status replay" role="status"><i></i><span>Replay</span></div>
+    </div>
+  </header>
+  <main class="page">
+    <section id="overview" aria-labelledby="title">
+      <div class="heading">
+        <div><div class="context"><span class="tiny-dot"></span>NSE · F&amp;O EQUITIES</div><h1 id="title">Market breadth</h1><p id="session-label">Simulated market session</p></div>
+        <div class="mode" role="group" aria-label="Data mode"><button id="replay-mode" type="button" aria-pressed="true">Replay</button><button id="live-mode" type="button" aria-pressed="false"><span class="live-dot"></span>Live market</button></div>
+      </div>
+      <div id="feed-note" class="feed-note" hidden></div>
+      <form id="connect" class="connect panel" hidden>
+        <div><h2>Connect the live feed</h2><p>Enter the viewer key for your configured SmartAPI feed.</p></div>
+        <label class="sr-only" for="viewer-key">Viewer key</label>
+        <input id="viewer-key" type="password" autocomplete="off" maxlength="256" placeholder="Viewer key" required>
+        <button class="primary" type="submit">Connect</button>
+      </form>
+      <div id="stats" class="stats"></div>
+      <div class="market-grid">
+        <article class="panel breadth-panel" aria-labelledby="breadth-title">
+          <div class="panel-head"><div><h2 id="breadth-title">Market direction</h2><p>Advance–decline distribution</p></div><span id="sentiment" class="pill"></span></div>
+          <div id="breadth"></div>
+          <div class="panel-foot"><span>Session coverage</span><span id="coverage"></span></div>
+        </article>
+        <article class="panel sector-panel" aria-labelledby="sector-title">
+          <div class="panel-head"><div><h2 id="sector-title">Sector strength</h2><p>Equal-weight change from previous close</p></div><button id="sector-toggle" class="link-button" type="button" aria-expanded="false">All sectors <span aria-hidden="true">↓</span></button></div>
+          <div id="sectors" class="sectors"></div>
+        </article>
+        <article class="panel weighted" aria-labelledby="weight-title">
+          <div class="panel-head"><div><h2 id="weight-title">NIFTY heavyweight contribution</h2><p id="weight-explanation">Estimated contribution from weighted constituents</p></div><div id="weight-total" class="headline-number"></div></div>
+          <div id="contributions" class="contributions"></div>
+        </article>
+      </div>
+      <article id="index-panel" class="panel index-panel" aria-labelledby="index-title">
+        <div class="panel-head"><div><h2 id="index-title">NIFTY futures setup</h2><p id="index-source"></p></div><span id="index-decision" class="pill" role="status">NO TRADE</span></div>
+        <div class="index-summary" id="index-summary"></div>
+        <ul class="setup-checks index-checks" id="index-checks"></ul>
+        <div class="index-foot"><span id="index-note"></span><button class="link-button" id="index-chart" type="button">View NIFTY chart</button></div>
+      </article>
+    </section>
+    <section id="scanner" aria-labelledby="scanner-title">
+      <div class="section-head"><div><h2 id="scanner-title">Stock scanner</h2><p>Rank stocks by intraday change and inspect a setup.</p></div><div id="universe-label" class="pill"></div></div>
+      <div class="workbench">
+        <article class="panel scanner-panel">
+          <div class="filters">
+            <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search stocks" aria-label="Search stocks"></label>
+            <label class="sr-only" for="sector-filter">Sector</label><select id="sector-filter"><option value="">All sectors</option></select>
+            <label class="sr-only" for="direction">Direction</label><select id="direction"><option value="">All directions</option><option value="up">Advancing</option><option value="down">Declining</option><option value="flat">Flat</option></select>
+          </div>
+          <div class="table-scroll" tabindex="0" aria-label="Stock scanner results"><table><thead><tr><th scope="col">Stock</th><th scope="col">Sector</th><th scope="col">Price</th><th scope="col"><button id="sort" class="sort" type="button" aria-label="Sort by change">Change ↓</button></th></tr></thead><tbody id="stocks"></tbody></table></div>
+          <div class="pagination"><span id="rows-label"></span><div><button id="prev" type="button" aria-label="Previous results page">‹</button><button id="next" type="button" aria-label="Next results page">›</button></div></div>
+        </article>
+        <article class="panel detail-panel" id="stock-chart" aria-label="Stock chart and setup"></article>
+      </div>
+    </section>
+    <section id="journal" aria-labelledby="journal-title">
+      <div class="section-head"><div><h2 id="journal-title">Paper journal</h2><p>Record simulated trades and review realised P&amp;L on this device.</p></div></div>
+      <div class="panel" id="paper-journal"></div>
+    </section>
+    <footer><span>NiftyQuant</span><span id="footer-source">Simulated replay data</span></footer>
+  </main>
+  <noscript><p class="noscript">Enable JavaScript to use the market terminal.</p></noscript>
+</body>
+</html>
